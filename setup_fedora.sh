@@ -1,11 +1,6 @@
 # dnf speedup
 printf "[main]\nmax_parallel_downloads=15\nfastestmirror=true\ndefaultyes=true\n" | sudo tee /etc/dnf/dnf.conf
 
-# updates firmware
-fwupdmgr refresh --force
-fwupdmgr get-updates
-fwupdmgr update
-
 # installs rpmfusion
 sudo dnf install -y https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
 sudo dnf install -y rpmfusion-free-appstream-data rpmfusion-nonfree-appstream-data
