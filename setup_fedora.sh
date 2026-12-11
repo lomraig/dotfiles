@@ -1,11 +1,6 @@
 # dnf speedup
 printf "[main]\nmax_parallel_downloads=15\nfastestmirror=true\ndefaultyes=true\n" | sudo tee /etc/dnf/dnf.conf
 
-# updates firmware
-fwupdmgr refresh --force
-fwupdmgr get-updates
-fwupdmgr update
-
 # installs rpmfusion
 sudo dnf install -y https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
 sudo dnf install -y rpmfusion-free-appstream-data rpmfusion-nonfree-appstream-data
@@ -21,11 +16,6 @@ sudo dnf copr enable -y dejan/lazygit
 # full version of ffmpeg
 sudo dnf swap -y 'ffmpeg-free' 'ffmpeg' --allowerasing
 
-sudo dnf group install -y sound-and-video
-
-# hardware video acceleration packages
-sudo dnf install -y ffmpeg-libs libva libva-utils
-
 sudo dnf install --exclude=kitty -y hyprland hyprpaper hyprland-guiutils hyprlock hypridle \
                                     fish ghostty starship zoxide stow ripgrep fd fzf bat eza neovim lazygit \
                                     make git gcc which flatpak fuse-libs firewalld typst rust cargo \
@@ -33,29 +23,6 @@ sudo dnf install --exclude=kitty -y hyprland hyprpaper hyprland-guiutils hyprloc
                                     plymouth plymouth-system-theme greetd \
                                     ffmpeg-libs libva libva-utils \
                                     dolphin
-
-
-vendors=$(cat /sys/class/drm/card*/device/vendor)
-
-# intel
-if echo "$vendors" | grep -q "0x8086"; then
-fi
-
-# amd
-if echo "$vendors" | grep -q "0x1002"; then
-    sudo dnf install -y mesa-va-drivers-freeworld mesa-va-drivers-freeworld.i686
-    echo 'force_drivers+=" amdgpu "' | sudo tee /etc/dracut.conf.d/amdgpu.conf
-    sudo dracut -f
-fi
-
-# autologin setup
-sudo systemctl mask kmsconvt@tty1
-sudo systemctl set-default graphical.target
-GREETD_CONFIG=/etc/greetd/config.toml
-sudo sed -i 's/^vt = .*/vt = 1/' "$GREETD_CONFIG"
-grep -q '^\[initial_session\]' "$GREETD_CONFIG" ||
-    printf '\n[initial_session]\ncommand = "start-hyprland"\nuser = "%s"\n' "$USER" | sudo tee -a "$GREETD_CONFIG"
-sudo systemctl enable greetd
 
 # flathub + appimages
 sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo 2> /dev/null
