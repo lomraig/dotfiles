@@ -16,7 +16,7 @@ tldr
 curl https://raw.githubusercontent.com/lomraig/dotfiles/refs/heads/main/setup_mac.sh | bash
 ```
 
-## Fedora
+## Fedora KDE
 
 ### Faster dnf
 ```sh
@@ -38,6 +38,7 @@ sudo dnf copr enable -y atim/starship
 sudo dnf copr enable -y imput/helium
 sudo dnf copr enable -y claaj/typst
 sudo dnf copr enable -y dejan/lazygit
+sudo dnf copr enable -y lilay/topgrade
 
 sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 ```
@@ -46,7 +47,7 @@ sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flat
 ```sh
 sudo dnf swap -y 'ffmpeg-free' 'ffmpeg' --allowerasing
 
-sudo dnf install -y fish ghostty starship zoxide stow ripgrep fd fzf bat eza neovim lazygit \
+sudo dnf install -y fish ghostty starship zoxide stow ripgrep fd fzf bat eza neovim lazygit topgrade \
                     make git gcc typst rust cargo uv \
                     helium-bin google-noto-emoji-fonts gdouros-symbola-fonts \
                     code steam discord loupe mpv qbittorrent \
@@ -68,7 +69,7 @@ uv tool install ruff@latest
 ```sh
 sudo chsh -s $(which fish) $USER
 
-rm -rf ~/.dotfiles ~/.config/bat ~/.config/fish ~/.config/ghostty ~/.config/nvim ~/.config/starship.toml ~/.config/topgrade.toml ~/.config/OpenRGB ~/.config/gamemode.ini ~/.ssh/config ~/.gitconfig
+rm -rf ~/.dotfiles ~/.config/bat ~/.config/fish ~/.config/ghostty ~/.config/nvim ~/.config/starship.toml ~/.config/topgrade.toml ~/.config/OpenRGB ~/.config/gamemode.ini ~/.ssh/config ~/.gitconfig ~/.local/share/fonts
 
 git clone https://github.com/lomraig/dotfiles ~/.dotfiles
 cd ~/.dotfiles
@@ -77,6 +78,7 @@ stow linux
 stow shared
 
 bat cache --build
+fc-cache -f
 ```
 
 ### LACT
