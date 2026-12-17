@@ -46,6 +46,12 @@ sudo dnf copr enable -y lilay/topgrade
 sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 ```
 
+### Removing bloat
+
+```sh
+sudo dnf rm -y akregator kontact digikam dragon elisa-player mediawriter firefox* gnome-abrtgcdmaster gwenview plasma-welcome khelpcenter kjournald kaddressbook kamoso kcalc kcharselect kdeconnectd kleopatra kmahjongg kmail kmines kpat kmouth kolourpaint korganizer krdc krfb krusader ktnef ktorrent kwalletmanager5 libreoffice* neochat qrca showfoto skanpage sieveeditor
+```
+
 ### Installing Packages
 ```sh
 sudo dnf swap -y 'ffmpeg-free' 'ffmpeg' --allowerasing
