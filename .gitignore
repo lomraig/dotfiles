@@ -3,3 +3,11 @@
 shared/.config/fish/fish_variables
 shared/.ssh/id_ed25519*
 shared/.ssh/known_hosts*
+
+linux/.config/OptiscalerClient/*
+!linux/.config/OptiscalerClient/config.json
+!linux/.config/OptiscalerClient/Profiles
+
+
+linux/.config/qBittorrent/*
+!linux/.config/qBittorrent/qBittorrent.conf
