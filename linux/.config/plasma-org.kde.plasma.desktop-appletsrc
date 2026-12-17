@@ -138,7 +138,7 @@ DialogWidth=923
 
 [Containments][28][Applets][33][General]
 extraItems=org.kde.plasma.battery,org.kde.plasma.bluetooth,org.kde.plasma.brightness,org.kde.plasma.cameraindicator,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier,org.kde.plasma.dwellclicker,org.kde.plasma.keyboardindicator,org.kde.plasma.keyboardlayout,org.kde.plasma.mediacontroller,org.kde.plasma.networkmanagement,org.kde.plasma.printmanager,org.kde.plasma.volume,org.kde.plasma.notifications
-hiddenItems=Xwayland Video Bridge,gpu-screen-recorder-ui,tidal-hifi_status_icon_1,com.mastermindzh.tidal-hifi,openrgb
+hiddenItems=Xwayland Video Bridge,gpu-screen-recorder-ui,tidal-hifi_status_icon_1,com.mastermindzh.tidal-hifi,openrgb,TelegramDesktop
 knownItems=org.kde.plasma.vault,org.kde.kscreen,org.kde.plasma.battery,org.kde.plasma.bluetooth,org.kde.plasma.brightness,org.kde.plasma.cameraindicator,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier,org.kde.plasma.dwellclicker,org.kde.plasma.keyboardindicator,org.kde.plasma.keyboardlayout,org.kde.plasma.manage-inputmethod,org.kde.plasma.mediacontroller,org.kde.plasma.networkmanagement,org.kde.plasma.notifications,org.kde.plasma.printmanager,org.kde.plasma.volume,org.kde.plasma.weather
 
 [Containments][28][Applets][48]
