@@ -13,7 +13,7 @@ wmclass=mpv
 wmclassmatch=1
 
 [General]
-Order=6c37c53e-ddfc-4db2-b4ac-285e8fe51c9c,bad6abc6-c044-4a84-bef8-3ccd8aebcd77,a82a4165-1477-427c-bf51-3d538dd98dd9,0e205967-1575-4b14-96f3-e6989afddc86
+Order=steam,6c37c53e-ddfc-4db2-b4ac-285e8fe51c9c,bad6abc6-c044-4a84-bef8-3ccd8aebcd77,a82a4165-1477-427c-bf51-3d538dd98dd9,0e205967-1575-4b14-96f3-e6989afddc86
 
 [a82a4165-1477-427c-bf51-3d538dd98dd9]
 Description=Settings for com.mastermindzh.tidal-hifi

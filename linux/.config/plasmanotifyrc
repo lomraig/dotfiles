@@ -7,6 +7,3 @@ ShowPopups=false
 
 [Applications][org.telegram.desktop]
 Seen=true
-
-[DoNotDisturb]
-NotificationSoundsMuted=false
