@@ -33,6 +33,9 @@ sudo dnf install -y rpmfusion-free-appstream-data rpmfusion-nonfree-appstream-da
 sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc &&
 echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\nenabled=1\nautorefresh=1\ntype=rpm-md\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" | sudo tee /etc/yum.repos.d/vscode.repo > /dev/null
 
+# syncthing plasmoid
+sudo dnf config-manager addrepo --from-repofile=https://download.opensuse.org/repositories/home:mkittler/Fedora_45/home:mkittler.repo
+
 sudo dnf copr enable -y scottames/ghostty
 sudo dnf copr enable -y atim/starship
 sudo dnf copr enable -y imput/helium
@@ -50,7 +53,7 @@ sudo dnf swap -y 'ffmpeg-free' 'ffmpeg' --allowerasing
 sudo dnf install -y fish ghostty starship zoxide stow ripgrep fd fzf bat eza neovim lazygit topgrade \
                     make git gcc typst rust cargo uv \
                     helium-bin google-noto-emoji-fonts gdouros-symbola-fonts \
-                    code steam discord loupe mpv qbittorrent openrgb telegram-desktop \
+                    code steam discord loupe mpv qbittorrent openrgb syncthingplasmoid-qt6 syncthing \
                     ffmpeg-libs libva libva-utils mkvtoolnix
 ```
 
@@ -69,16 +72,15 @@ uv tool install ruff@latest
 ```sh
 sudo chsh -s $(which fish) $USER
 
-rm -rf ~/.dotfiles ~/.config/bat ~/.config/fish ~/.config/ghostty ~/.config/nvim ~/.config/starship.toml ~/.config/topgrade.toml ~/.config/OpenRGB ~/.config/gamemode.ini ~/.ssh/config ~/.gitconfig ~/.local/share/fonts
+rm -rf ~/.dotfiles ~/.config/bat ~/.config/fish ~/.config/ghostty ~/.config/nvim ~/.config/starship.toml ~/.config/topgrade.toml ~/.ssh/config ~/.gitconfig
 
-git clone --recurse-submodules https://github.com/lomraig/dotfiles ~/.dotfiles
+git clone https://github.com/lomraig/dotfiles ~/.dotfiles
 cd ~/.dotfiles
 
 stow linux
 stow shared
 
 bat cache --build
-fc-cache -f
 ```
 
 ### LACT
@@ -100,11 +102,8 @@ sudo firewall-cmd --reload
 uv python install 3.13
 uv tool install --python 3.13 --force ksteamtrayicon
 
-curl -fsSL https://raw.githubusercontent.com/marcotuliomatos/ksteamtrayicon/main/ksteamtrayicon.service \
-  -o /tmp/ksteamtrayicon.service
-
+curl -fsSL https://raw.githubusercontent.com/marcotuliomatos/ksteamtrayicon/main/ksteamtrayicon.service -o /tmp/ksteamtrayicon.service
 sed -i "s|^ExecStart=.*|ExecStart=$HOME/.local/bin/ksteamtrayicon|" /tmp/ksteamtrayicon.service
-
 install -Dm644 /tmp/ksteamtrayicon.service ~/.config/systemd/user/ksteamtrayicon.service
 
 systemctl --user daemon-reload
@@ -121,14 +120,6 @@ cp kdiscordtrayicon.service ~/.config/systemd/user/
 
 systemctl --user daemon-reload
 systemctl --user enable --now kdiscordtrayicon
-```
-
-### TIDAL + Discord fix
-
-```sh
-git clone https://github.com/Arcitec/discord-flatpak-rpc-bridge ~/Applications/discord-flatpak-rpc-bridge
-cd ~/Applications/discord-flatpak-rpc-bridge
-./install.sh
 ```
 
 ### Tailscale + Tail-tray
@@ -162,7 +153,7 @@ cd build
 sudo make install
 ```
 
-### [low_latency_layer](https://github.com/Korthos-Software/low_latency_layer.git) (makes sense only of AMD GPUs)
+### [low_latency_layer](https://github.com/Korthos-Software/low_latency_layer.git) (makes sense only on AMD GPUs)
 
 #### Building:
 

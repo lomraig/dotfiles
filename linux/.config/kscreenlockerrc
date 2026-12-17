@@ -1,7 +1,0 @@
-[Greeter][LnF][General]
-showMediaControls=false
-
-[Greeter][Wallpaper][org.kde.image][General]
-Image=file:///usr/share/wallpapers/Sub-Arctic/
-PreviewImage=file:///usr/share/wallpapers/Sub-Arctic/
-SlidePaths=/usr/share/wallpapers/
