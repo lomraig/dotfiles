@@ -50,7 +50,7 @@ sudo dnf swap -y 'ffmpeg-free' 'ffmpeg' --allowerasing
 sudo dnf install -y fish ghostty starship zoxide stow ripgrep fd fzf bat eza neovim lazygit topgrade \
                     make git gcc typst rust cargo uv \
                     helium-bin google-noto-emoji-fonts gdouros-symbola-fonts \
-                    code steam discord loupe mpv qbittorrent openrgb \
+                    code steam discord loupe mpv qbittorrent openrgb telegram-desktop \
                     ffmpeg-libs libva libva-utils mkvtoolnix
 ```
 

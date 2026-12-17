@@ -4,3 +4,9 @@ Seen=true
 [Applications][org.kde.spectacle]
 ShowBadges=false
 ShowPopups=false
+
+[Applications][org.telegram.desktop]
+Seen=true
+
+[DoNotDisturb]
+NotificationSoundsMuted=false
