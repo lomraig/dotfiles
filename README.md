@@ -50,8 +50,8 @@ sudo dnf swap -y 'ffmpeg-free' 'ffmpeg' --allowerasing
 sudo dnf install -y fish ghostty starship zoxide stow ripgrep fd fzf bat eza neovim lazygit topgrade \
                     make git gcc typst rust cargo uv \
                     helium-bin google-noto-emoji-fonts gdouros-symbola-fonts \
-                    code steam discord loupe mpv qbittorrent \
-                    ffmpeg-libs libva libva-utils
+                    code steam discord loupe mpv qbittorrent openrgb \
+                    ffmpeg-libs libva libva-utils mkvtoolnix
 ```
 
 ```sh
@@ -71,7 +71,7 @@ sudo chsh -s $(which fish) $USER
 
 rm -rf ~/.dotfiles ~/.config/bat ~/.config/fish ~/.config/ghostty ~/.config/nvim ~/.config/starship.toml ~/.config/topgrade.toml ~/.config/OpenRGB ~/.config/gamemode.ini ~/.ssh/config ~/.gitconfig ~/.local/share/fonts
 
-git clone https://github.com/lomraig/dotfiles ~/.dotfiles
+git clone --recurse-submodules https://github.com/lomraig/dotfiles ~/.dotfiles
 cd ~/.dotfiles
 
 stow linux
@@ -98,7 +98,7 @@ sudo firewall-cmd --reload
 ### Dark Tray Icon for Steam
 ```sh
 uv python install 3.13
-uv tool install ksteamtrayicon
+uv tool install --python 3.13 --force ksteamtrayicon
 
 curl -fsSL https://raw.githubusercontent.com/marcotuliomatos/ksteamtrayicon/main/ksteamtrayicon.service \
   -o /tmp/ksteamtrayicon.service
@@ -122,6 +122,67 @@ cp kdiscordtrayicon.service ~/.config/systemd/user/
 systemctl --user daemon-reload
 systemctl --user enable --now kdiscordtrayicon
 ```
+
+### TIDAL + Discord fix
+
+```sh
+git clone https://github.com/Arcitec/discord-flatpak-rpc-bridge ~/Applications/discord-flatpak-rpc-bridge
+cd ~/Applications/discord-flatpak-rpc-bridge
+./install.sh
+```
+
+### Tailscale + Tail-tray
+
+#### Tailscale
+
+```sh
+curl -fsSL https://tailscale.com/install.sh | sh
+```
+
+```sh
+sudo tailscale up --login-server https://url # change to url
+sudo tailscale set --operator=$USER
+```
+
+#### Tail-tray
+
+```sh
+sudo dnf install -y git g++ clang cmake qt6-qtbase-devel qt6-qttools-devel \
+                    qt6-qtbase-private-devel qt6-qtsvg-devel davfs2 \
+                    extra-cmake-modules kf6-knotifications-devel
+
+git clone https://github.com/SneWs/tail-tray ~/Applications/tail-tray/
+cd ~/Applications/tail-tray/
+
+cp ~/.dotfiles/tail-tray-icon.svg ./icons/icon-light-on.svg
+
+cmake -B build -DKNOTIFICATIONS_ENABLED=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+cd build
+sudo make install
+```
+
+### [low_latency_layer](https://github.com/Korthos-Software/low_latency_layer.git) (makes sense only of AMD GPUs)
+
+#### Building:
+
+```sh
+sudo dnf install cmake gcc-c++ git vulkan-headers vulkan-utility-libraries-devel vulkan-loader-devel
+
+git clone https://github.com/Korthos-Software/low_latency_layer.git ~/Applications/low_latency_layer
+cd ~/Applications/low_latency_layer
+
+cmake -B build ./
+cd build
+sudo make install
+```
+
+#### Using:
+
+```sh
+LOW_LATENCY_LAYER=1 LOW_LATENCY_LAYER_REFLEX=1 %command%
+```
+
 
 ### VIA
 
