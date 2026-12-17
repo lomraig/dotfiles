@@ -174,6 +174,15 @@ sudo make install
 LOW_LATENCY_LAYER=1 LOW_LATENCY_LAYER_REFLEX=1 %command%
 ```
 
+### Swap
+
+```sh
+printf '[zram0]\nzram-size = ram\ncompression-algorithm = zstd\n' | sudo tee /etc/systemd/zram-generator.conf
+
+sudo systemctl daemon-reload
+sudo systemctl restart systemd-zram-setup@zram0.service
+```
+
 
 ### VIA
 
