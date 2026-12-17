@@ -1,0 +1,50 @@
+{
+  "Name": "OptiScaler Standard (Copy)",
+  "Description": "Uses OptiScaler\u0027s standard configuration (no custom INI)",
+  "IsBuiltIn": false,
+  "CreatedBy": "System",
+  "CreatedDate": "2026-12-17T01:14:54.0245007+01:00",
+  "IniSettings": {
+    "Basic": {
+      "DefaultUpscaler": "auto",
+      "Dx12Upscaler": "auto",
+      "ShortcutKey": "0x23",
+      "DisableOverlays": "auto"
+    },
+    "Performance": {
+      "ShowFps": "auto",
+      "FpsOverlayType": "auto",
+      "FramerateLimit": "auto"
+    },
+    "Sharpness": {
+      "OverrideSharpness": "auto",
+      "Sharpness": "auto"
+    },
+    "Plugins": {
+      "Path": "auto",
+      "LoadAsiPlugins": "auto",
+      "LoadSpecialK": "auto",
+      "LoadReshade": "auto"
+    },
+    "Spoofing": {
+      "Dxgi": "auto",
+      "StreamlineSpoofing": "auto"
+    },
+    "Upscalers": {
+      "Dx11Upscaler": "auto",
+      "VulkanUpscaler": "auto",
+      "Dx12Upscaler": "auto"
+    },
+    "Menu": {
+      "ShortcutKey": "0x23",
+      "ShowFps": "auto",
+      "FpsOverlayType": "auto"
+    },
+    "Hotfix": {
+      "DisableOverlays": "auto"
+    },
+    "Framerate": {
+      "FramerateLimit": "auto"
+    }
+  }
+}

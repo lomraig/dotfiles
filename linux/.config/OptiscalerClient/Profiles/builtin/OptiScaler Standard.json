@@ -1,0 +1,8 @@
+{
+  "Name": "OptiScaler Standard",
+  "Description": "Uses OptiScaler\u0027s standard configuration (no custom INI)",
+  "IsBuiltIn": true,
+  "CreatedBy": "System",
+  "CreatedDate": "2026-12-17T19:22:32.1219782+01:00",
+  "IniSettings": {}
+}

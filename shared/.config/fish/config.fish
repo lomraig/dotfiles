@@ -7,15 +7,10 @@ set -l os (uname)
 if test "$os" = Darwin
     eval "$(/opt/homebrew/bin/brew shellenv)"
 
-    set -x VCPKG_ROOT $HOME/Developer/vcpkg
     set -gx CPATH (brew --prefix)/include
     set -gx LIBRARY_PATH (brew --prefix)/lib
 else if test "$os" = Linux
-    if status is-login
-        if test (tty) = /dev/tty1
-            exec start-hyprland
-        end
-    end
+
 end
 
 # if test "$TERM_PROGRAM" = ghostty

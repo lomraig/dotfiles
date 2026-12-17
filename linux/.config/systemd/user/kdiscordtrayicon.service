@@ -1,0 +1,13 @@
+[Unit]
+Description=Keep the Discord tray icon in sync with the KDE Plasma color scheme
+After=graphical-session.target plasma-core.target
+
+[Service]
+Type=simple
+Environment=PYTHONUNBUFFERED=1
+ExecStart=%h/.local/bin/kdiscordtrayicon
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,5 @@
+[Added Associations]
+application/xml=org.kde.kwrite.desktop;helium.desktop;okularApplication_txt.desktop;org.neovim.nvim.desktop;
+
+[Default Applications]
+application/xml=org.kde.kwrite.desktop;
