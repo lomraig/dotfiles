@@ -1,5 +1,7 @@
 [misc]
+{{ if eq .chezmoi.os "darwin" -}}
 disable = ["tailscale", "system", "containers"]
+{{ end -}}
 assume_yes = true
 cleanup = true
 
