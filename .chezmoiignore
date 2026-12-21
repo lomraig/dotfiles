@@ -1,0 +1,7 @@
+README.md
+
+{{- if ne .chezmoi.os "darwin" }}
+.hushlogin
+.config/linearmouse
+.config/tinycast
+{{- end }}
