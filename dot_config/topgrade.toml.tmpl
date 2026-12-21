@@ -1,6 +1,6 @@
 [misc]
 {{ if eq .chezmoi.os "darwin" -}}
-disable = ["tailscale", "system", "containers"]
+disable = ["tailscale", "system", "containers", "vcpkg"]
 {{ end -}}
 assume_yes = true
 cleanup = true
