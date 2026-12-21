@@ -51,7 +51,7 @@ sudo dnf rm -y akregator kontact digikam dragon elisa-player mediawriter firefox
 ```sh
 sudo dnf swap -y 'ffmpeg-free' 'ffmpeg' --allowerasing
 
-sudo dnf install -y fish ghostty starship zoxide stow ripgrep fd fzf bat eza neovim lazygit topgrade \
+sudo dnf install -y fish ghostty starship zoxide stow ripgrep fd fzf bat eza neovim lazygit topgrade chezmoi \
                     make git gcc typst rust cargo uv \
                     helium-bin google-noto-emoji-fonts gdouros-symbola-fonts \
                     code steam discord loupe mpv qbittorrent openrgb syncthingplasmoid-qt6 syncthing \
@@ -73,7 +73,7 @@ uv tool install ruff@latest
 ```sh
 sudo chsh -s $(which fish) $USER
 
-chezmoi init --apply https://github.com/lomraig/dotfiles.git
+chezmoi init --force --keep-going --apply https://github.com/lomraig/dotfiles.git
 
 bat cache --build
 ```
