@@ -1,0 +1,8 @@
+[misc]
+disable = ["tailscale", "system", "containers"]
+assume_yes = true
+cleanup = true
+
+[linux]
+bootc = true
+

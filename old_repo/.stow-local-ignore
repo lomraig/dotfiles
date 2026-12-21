@@ -1,0 +1,6 @@
+.gitignore
+.DS_Store
+.git
+README.md
+.stow-local-ignore
+fedora-mac-style-plymouth-theme.zip

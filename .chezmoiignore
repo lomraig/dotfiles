@@ -1,4 +1,5 @@
 README.md
+old_repo/
 
 {{- if ne .chezmoi.os "darwin" }}
 .hushlogin
