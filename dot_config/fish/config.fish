@@ -37,6 +37,7 @@ set -g mouse on
 set -gx TERM xterm-256color
 
 alias nv nvim
+alias ch chezmoi
 
 alias beetost "beet -c ~/.config/beets/config_ost.yaml"
 alias beetani "beet -c ~/.config/beets/config_anime.yaml"
