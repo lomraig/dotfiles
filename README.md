@@ -73,13 +73,7 @@ uv tool install ruff@latest
 ```sh
 sudo chsh -s $(which fish) $USER
 
-rm -rf ~/.dotfiles ~/.config/bat ~/.config/fish ~/.config/ghostty ~/.config/nvim ~/.config/starship.toml ~/.config/topgrade.toml ~/.ssh/config ~/.gitconfig
-
-git clone https://github.com/lomraig/dotfiles ~/.dotfiles
-cd ~/.dotfiles
-
-stow linux
-stow shared
+chezmoi init --apply https://github.com/lomraig/dotfiles.git
 
 bat cache --build
 ```
@@ -154,27 +148,6 @@ cd build
 sudo make install
 ```
 
-### [low_latency_layer](https://github.com/Korthos-Software/low_latency_layer.git) (makes sense only on AMD GPUs)
-
-#### Building:
-
-```sh
-sudo dnf install cmake gcc-c++ git vulkan-headers vulkan-utility-libraries-devel vulkan-loader-devel
-
-git clone https://github.com/Korthos-Software/low_latency_layer.git ~/Applications/low_latency_layer
-cd ~/Applications/low_latency_layer
-
-cmake -B build ./
-cd build
-sudo make install
-```
-
-#### Using:
-
-```sh
-LOW_LATENCY_LAYER=1 LOW_LATENCY_LAYER_REFLEX=1 %command%
-```
-
 ### Swap
 
 ```sh
@@ -188,17 +161,3 @@ sudo systemctl restart systemd-zram-setup@zram0.service
 ### VIA
 
 [VIA setup on fedora](https://www.reddit.com/r/Keychron/comments/1e5um1u/a_linux_user_psa/)
-
-### Minimalistic GRUB Theme
-```sh
-saet -x RES $(cat /sys/class/drm/card*-*/modes 2>/dev/null | head -n1)  # gets resolution of main screen
-git clone https://github.com/tomdewildt/minimal-grub-theme ~/.grub-theme
-sudo mkdir -p /boot/grub2/themes
-sudo cp -r ~/.grub-theme/minimal /boot/grub2/themes/
-sudo chown -R root:root /boot/grub2/themes/minimal
-sudo sed -i '/^GRUB_TERMINAL_OUTPUT/d;/^GRUB_GFXPAYLOAD_LINUX/d;/^GRUB_THEME/d;/^GRUB_GFXMODE/d' /etc/default/grub
-printf '\nGRUB_TERMINAL_OUTPUT="gfxterm"\nGRUB_GFXPAYLOAD_LINUX=keep\nGRUB_THEME="/boot/grub2/themes/minimal/theme.txt"\nGRUB_GFXMODE="%s,auto"\n' "$RES" | sudo tee -a /etc/default/grub
-sudo grub2-mkconfig -o /etc/grub2-efi.cfg
-sudo grubby --update-kernel=ALL --args="rhgb quiet"
-rm -rf ~/.grub-theme
-```
