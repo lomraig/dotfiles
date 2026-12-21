@@ -37,6 +37,8 @@ sudo dnf copr enable -y imput/helium
 sudo dnf copr enable -y claaj/typst
 sudo dnf copr enable -y dejan/lazygit
 sudo dnf copr enable -y lilay/topgrade
+sudo dnf copr enable -y ilyaz/LACT
+sudo dnf copr enable -y faugus/faugus-launcher
 
 sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 ```
@@ -55,11 +57,11 @@ sudo dnf install -y fish ghostty starship zoxide stow ripgrep fd fzf bat eza neo
                     make git gcc typst rust cargo uv \
                     helium-bin google-noto-emoji-fonts gdouros-symbola-fonts \
                     code steam discord loupe mpv qbittorrent openrgb syncthingplasmoid-qt6 syncthing \
-                    ffmpeg-libs libva libva-utils mkvtoolnix
+                    ffmpeg-libs libva libva-utils mkvtoolnix lact faugus-launcher
 ```
 
 ```sh
-flatpak install -y it.mijorus.gearlever org.localsend.localsend_app io.github.Faugus.faugus-launcher com.vysp3r.ProtonPlus com.dec05eba.gpu_screen_recorder io.github.ilya_zlobintsev.LACT io.missioncenter.MissionCenter org.prismlauncher.PrismLauncher com.mastermindzh.tidal-hifi
+flatpak install -y it.mijorus.gearlever org.localsend.localsend_app com.vysp3r.ProtonPlus com.dec05eba.gpu_screen_recorder io.missioncenter.MissionCenter org.prismlauncher.PrismLauncher com.mastermindzh.tidal-hifi
 
 flatpak override org.localsend.localsend_app --filesystem=home --user
 ```
@@ -156,7 +158,6 @@ printf '[zram0]\nzram-size = ram\ncompression-algorithm = zstd\n' | sudo tee /et
 sudo systemctl daemon-reload
 sudo systemctl restart systemd-zram-setup@zram0.service
 ```
-
 
 ### VIA
 
