@@ -56,7 +56,7 @@ sudo dnf swap -y 'ffmpeg-free' 'ffmpeg' --allowerasing
 sudo dnf install -y fish ghostty starship zoxide stow ripgrep fd fzf bat eza neovim lazygit topgrade chezmoi \
                     make git gcc typst rust cargo uv \
                     helium-bin google-noto-emoji-fonts gdouros-symbola-fonts \
-                    code steam discord loupe mpv qbittorrent openrgb syncthingplasmoid-qt6 syncthing \
+                    code steam discord loupe mpv qbittorrent syncthingplasmoid-qt6 syncthing \
                     ffmpeg-libs libva libva-utils mkvtoolnix lact faugus-launcher
 ```
 
