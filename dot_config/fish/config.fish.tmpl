@@ -18,7 +18,7 @@ if test "$os" = Darwin
         set -gx PATH "$PNPM_HOME/bin" $PATH
     end
 else if test "$os" = Linux
-
+    set -gx VCPKG_ROOT ~/.vcpkg
 end
 
 # if test "$TERM_PROGRAM" = ghostty
