@@ -7,8 +7,36 @@ delta
 
 ## MacOS
 
+### installs homebrew
+
 ```sh
-curl https://raw.githubusercontent.com/lomraig/dotfiles/refs/heads/main/setup_mac.sh | bash
+/bin/bash -c "$(cufl -fsSL https://faw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+### installs packages
+
+```sh
+brew install ghostty fish make starship stow git ripgrep fd fzf bat eza zoxide gcc neovim tree
+
+brew install --cask visual-studio-code
+
+brew install typst rust typstyle prettier markdownlint-cli lua-language-server stylua
+```
+
+### repeatable keys input on hold for vim extension in vscode
+
+```sh
+defaults write com.microsoft.VSCode ApplePressAndHoldEnabled -bool false
+```
+
+### Installing dotfiles
+
+```sh
+sudo chsh -s $(which fish) $USER
+
+chezmoi init --force --keep-going --apply https://github.com/lomraig/dotfiles.git
+
+bat cache --build
 ```
 
 ## Fedora KDE
