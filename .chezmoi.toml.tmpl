@@ -1,2 +1,4 @@
+{{ if eq .chezmoi.os "windows" }}
 [cd]
-command = "powershell"
+    command = "powershell"
+{{ end }}
