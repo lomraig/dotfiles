@@ -1,5 +1,0 @@
-**/.DS_Store
-
-shared/.config/fish/fish_variables
-shared/.ssh/id_ed25519*
-shared/.ssh/known_hosts*
