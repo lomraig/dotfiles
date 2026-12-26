@@ -24,7 +24,6 @@ FEDORA_SETUP.md
 .config/**
 !.config
 !.config/starship.toml
-!.config/topgrade.toml
 
 {{ end }}
 

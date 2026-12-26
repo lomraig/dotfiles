@@ -1,0 +1,7 @@
+[misc]
+disable = ["chezmoi"]
+assume_yes = true
+cleanup = true
+
+[commands]
+"chezmoi" = "chezmoi update --force"
