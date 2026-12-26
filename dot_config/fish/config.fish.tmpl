@@ -61,6 +61,8 @@ else
     end
 end
 
+{{ if not (.chezmoi.kernel.osrelease | lower | contains "microsoft") }}
+
 ################################################## Some Colors ##################################################
 
 set -gx BAT_THEME xcode-light
@@ -87,6 +89,8 @@ set -U fish_color_autosuggestion 5d6c79 --italics
 ################################################## Setup fzf ##################################################
 
 set -gx FZF_DEFAULT_OPTS '--color=light --color=fg:#000000,bg:#ffffff,hl:#9b2393 --color=fg+:#000000,bg+:#f4f4f4,hl+:#9b2393 --color=info:#5d6c79,prompt:#1c00cf,pointer:#1c00cf --color=marker:#c41a16,spinner:#326d74,header:#5d6c79'
+
+{{ end }}
 
 function ff
     fd --hidden --follow --exclude .git --color=always \
