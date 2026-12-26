@@ -1,7 +1,34 @@
 README.md
+FEDORA_SETUP.md
+
 
 {{- if ne .chezmoi.os "darwin" }}
+
 .hushlogin
 .config/linearmouse
 .config/tinycast
+
 {{- end }}
+
+{{ if eq .chezmoi.os "linux" }}
+{{ if .chezmoi.kernel.osrelease | lower | contains "microsoft" }}
+
+.config/ghostty
+
+{{ end }}
+{{ end }}
+
+
+{{ if eq .chezmoi.os "windows" }}
+
+.config/**
+!.config
+!.config/starship.toml
+
+{{ end }}
+
+{{ if ne .chezmoi.os "windows" }}
+
+AppData
+
+{{ end }}
