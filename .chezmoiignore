@@ -24,6 +24,8 @@ FEDORA_SETUP.md
 .config/**
 !.config
 !.config/starship.toml
+!.config/opencode
+!.config/opencode/**
 
 {{ end }}
 
