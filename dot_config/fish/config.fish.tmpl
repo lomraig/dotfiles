@@ -66,11 +66,10 @@ end
 ################################################## Setup fzf ##################################################
 
 function ff
-    fd --hidden --follow --exclude .git --color=always \
+    fd --type f --hidden --follow --exclude .git --color=always \
         | fzf --ansi \
-        --header "Search Files > " \
+        --prompt "Search Files > " \
         --preview 'bat --style=numbers --color=always {}' \
-        --preview-window '~3' \
         --bind 'enter:execute(nvim {})'
 end
 
@@ -84,27 +83,32 @@ function fc
         --glob '!target' \
         --glob '!dist' \
         -- '' \
-        | fzf --ansi \
+        | fzf \
         --delimiter : \
         --nth 4.. \
-        --header "Search Content > " \
+        --prompt "Search Content > " \
         --preview 'bat --style=numbers --color=always --highlight-line {2} {1}' \
-        --preview-window '~3,+{2}+3/3' \
+        --preview-window '+{2}/3' \
         --bind 'enter:execute(nvim {1} +{2})'
 end
 
 function fcl
     set RG_PREFIX "rg --column --line-number --no-heading --color=never --smart-case --hidden --glob '!.git' --glob '!node_modules' --glob '!venv' --glob '!target' --glob '!dist'"
 
-    fzf --disabled --ansi \
-        --bind "start:reload:$RG_PREFIX -- ''" \
-        --bind "change:reload:$RG_PREFIX -- {q} || true" \
+    fzf --disabled \
+        --bind "start:reload:true" \
+        --bind "change:reload:test -n {q} && $RG_PREFIX -- {q} || true" \
         --delimiter : \
-        --header "Search Content (Live) > " \
+        --prompt "Search Content (Live) > " \
         --preview 'bat --style=numbers --color=always --highlight-line {2} {1}' \
-        --preview-window '~3,+{2}+3/3' \
+        --preview-window '+{2}/3' \
         --bind 'enter:execute(nvim {1} +{2})'
 end
+
+################################################## colors ##################################################
+
+set -x BAT_THEME ansi
+set -x FZF_DEFAULT_OPTS "--color=16"
 
 ################################################## starts stuff ##################################################
 
