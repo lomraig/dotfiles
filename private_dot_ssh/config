@@ -15,7 +15,3 @@ Host headscale
     Hostname vps
     User headscale
 
-Host server
-    Hostname server
-    User root
-

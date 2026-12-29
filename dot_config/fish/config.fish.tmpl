@@ -2,25 +2,6 @@ if status is-interactive
     set fish_greeting
 end
 
-set -l os (uname)
-
-if test "$os" = Darwin
-    eval "$(/opt/homebrew/bin/brew shellenv)"
-
-    set -gx CPATH (brew --prefix)/include
-    set -gx LIBRARY_PATH (brew --prefix)/lib
-
-    set -gx VCPKG_ROOT ~/Developer/vcpkg
-
-    # pnpm
-    set -gx PNPM_HOME '~/Library/pnpm'
-    if test "$PATH[1]" != "$PNPM_HOME/bin"
-        set -gx PATH "$PNPM_HOME/bin" $PATH
-    end
-else if test "$os" = Linux
-    set -gx VCPKG_ROOT ~/.vcpkg
-end
-
 # if test "$TERM_PROGRAM" = ghostty
 #     if status is-interactive
 #     and not set -q TMUX
@@ -29,6 +10,26 @@ end
 # end
 
 # fish_vi_key_bindings # adds vim style movement
+
+################################################## paths ##################################################
+
+fish_add_path $HOME/.local/bin
+
+set -x GOPATH $HOME/.go
+fish_add_path $GOPATH/bin
+
+fish_add_path $HOME/.cargo/bin
+
+{{ if eq .chezmoi.os "darwin" }}
+
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+set -gx CPATH (brew --prefix)/include
+set -gx LIBRARY_PATH (brew --prefix)/lib
+
+{{ end }}
+
+################################################## aliases ##################################################
 
 set -gx EDITOR nvim
 set -g mouse on
@@ -136,14 +137,7 @@ function fcl
         --bind 'enter:execute(nvim {1} +{2})'
 end
 
-################################################## PATHs ##################################################
 
-set -x GOPATH $HOME/.go
-fish_add_path $GOPATH/bin
-
-fish_add_path $HOME/.cargo/bin
-
-fish_add_path $HOME/.local/bin
 
 ################################################## starts stuff ##################################################
 

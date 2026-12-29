@@ -2,6 +2,7 @@ README.md
 FEDORA_SETUP.md
 fedora-mac-style-plymouth-theme.zip
 
+Windows/
 
 {{- if ne .chezmoi.os "darwin" }}
 
