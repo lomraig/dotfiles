@@ -1,0 +1,86 @@
+{
+    "files.autoSave": "onFocusChange",
+    "files.insertFinalNewline": true,
+    "files.trimTrailingWhitespace": true,
+    "workbench.editor.highlightModifiedTabs": true,
+    "workbench.startupEditor": "none",
+    "workbench.preferredLightColorTheme": "vxcode-light",
+    "workbench.iconTheme": "material-icon-theme",
+    "extensions.ignoreRecommendations": true,
+    "debug.console.fontSize": 15,
+    "markdown.preview.fontSize": 15,
+    "editor.linkedEditing": true,
+    "editor.fontLigatures": false,
+    "editor.fontFamily": "JetBrainsMono Nerd Font",
+    "window.autoDetectColorScheme": true,
+    "prettier.printWidth": 100,
+    "prettier.trailingComma": "all",
+    "prettier.tabWidth": 4,
+    "git.autofetch": true,
+    "[cpp]": {
+        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+    },
+    "security.workspace.trust.untrustedFiles": "open",
+    "workbench.secondarySideBar.defaultVisibility": "hidden",
+    "breadcrumbs.enabled": false,
+    "notebook.formatOnSave.enabled": true,
+    "terminal.integrated.enableKittyKeyboardProtocol": false,
+    "editor.minimap.enabled": false,
+    "basedpyright.disableOrganizeImports": true,
+    "editor.inlayHints.enabled": "on",
+    "[sql]": {
+
+        "editor.defaultFormatter": "mtxr.sqltools"
+    },
+    "sqltools.autoOpenSessionFiles": false,
+    "sqltools.results.showConsoleOnError": false,
+    "terminal.integrated.tabs.enabled": false,
+    "git.openRepositoryInParentFolders": "never",
+    "workbench.experimental.modernUI": false,
+    "update.showReleaseNotes": false,
+    "vim.highlightedyank.enable": true,
+    "vim.useSystemClipboard": true,
+    "notebook.output.fontFamily": "JetBrainsMonoNL",
+    "terminal.integrated.fontFamily": "JetBrainsMonoNL Nerd Font",
+    "workbench.layoutControl.enabled": false,
+    "workbench.browser.showInTitleBar": false,
+    "[markdown]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "diffEditor.ignoreTrimWhitespace": true,
+    "diffEditor.renderSideBySide": true,
+    "diffEditor.useInlineViewWhenSpaceIsLimited": false,
+{{ if eq .chezmoi.os "darwin" -}}
+    "terminal.integrated.fontSize": 16,
+    "editor.fontSize": 16,
+{{ else -}}
+    "terminal.integrated.fontSize": 17,
+    "editor.fontSize": 17,
+{{ end -}}
+    "[html]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "[css]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "git.confirmSync": false,
+    "claudeCode.hideOnboarding": true,
+    "[json]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    },
+    "redhat.telemetry.enabled": false,
+    "[yaml]": {
+        "editor.defaultFormatter": "redhat.vscode-yaml"
+    },
+    "update.mode": "none",
+    "[jsonc]": {
+        "editor.defaultFormatter": "vscode.json-language-features"
+    },
+    "chat.editor.fontSize": 16,
+    "chat.fontSize": 16,
+    "chat.disableAIFeatures": true,
+    "[c]": {
+        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+    },
+    "claudeCode.newLook": true
+}
