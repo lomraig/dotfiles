@@ -44,6 +44,9 @@ sudo sed -i '/^HOOKS=/{/plymouth/!s/\b\(udev\|systemd\)\b/& plymouth/}' /etc/mki
 sudo sed -i 's/^default_options=/#&/' /etc/mkinitcpio.d/linux*.preset
 # turn on the splash in the kernel parameters, if it is missing
 sudo sed -i '/splash/!s/$/ quiet splash/' /etc/kernel/cmdline
+# make Esc work on the splash: show systemd messages and load the keyboard input driver early
+sudo sed -i '/show_status/!s/$/ systemd.show_status=true/' /etc/kernel/cmdline
+sudo sed -i '/^MODULES=/{/evdev/!s/(/(evdev /}' /etc/mkinitcpio.conf
 # unlock AMD GPU overclocking for LACT
 sudo sed -i '/ppfeaturemask/!s/$/ amdgpu.ppfeaturemask=0xffffffff/' /etc/kernel/cmdline
 sudo plymouth-set-default-theme -R arch-mac-style  # also rebuilds the initramfs
@@ -81,14 +84,14 @@ uv tool install ruff@latest
 sudo chsh -s /usr/bin/fish "$USER"
 chezmoi init --force --keep-going --apply https://github.com/lomraig/dotfiles.git
 
-# flatpaks
+# apps without a native package
 sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-sudo flatpak install -y flathub it.mijorus.gearlever com.mastermindzh.tidal-hifi
+sudo flatpak install -y --noninteractive flathub it.mijorus.gearlever
 
-# AUR
-paru -S --needed --noconfirm visual-studio-code-bin
+# AUR packages
+paru -S --needed --noconfirm visual-studio-code-bin tidal-hifi
 
-# via app support for my keyboard
+# let apps configure the Womier keyboard
 echo 'KERNEL=="hidraw*", ATTRS{idVendor}=="36b0", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/70-womier.rules
 sudo udevadm control --reload-rules
 
