@@ -1,11 +1,10 @@
 #!/bin/bash
-
 set -e  # stop if any step fails
 
-# allow up to 10 downloads at once
+# allow 10 downloads at once
 sudo sed -i 's/^#\?ParallelDownloads.*/ParallelDownloads = 10/' /etc/pacman.conf
 
-# gcc is needen to properly detect Zen4 CPUs
+# gcc is needed to properly detect Zen4 CPUs
 sudo pacman -Syu --needed --noconfirm gcc
 
 cd "$(mktemp -d)"
@@ -14,14 +13,18 @@ tar xf cachyos-repo.tar.xz
 cd cachyos-repo
 yes | sudo ./cachyos-repo.sh  # answer "y" to every question
 
-sudo pacman -S --noconfirm cachyos-rate-mirrors
-sudo cachyos-rate-mirrors
-
 # reinstall all repo packages, now from the CachyOS repos
 pacman -Qqn | sudo pacman -S --noconfirm -
 
-sudo pacman -S --needed --noconfirm linux-cachyos linux-cachyos-headers cachyos-settings \
-                                    base-devel openssl paru snap-pac \
+sudo pacman -S --noconfirm linux-cachyos linux-cachyos-headers cachyos-settings cachyos-rate-mirrors
+
+# make the CachyOS kernel build a UKI
+sudo cp /etc/mkinitcpio.d/linux.preset /etc/mkinitcpio.d/linux-cachyos.preset
+sudo sed -i 's/linux/linux-cachyos/g' /etc/mkinitcpio.d/linux-cachyos.preset
+
+sudo cachyos-rate-mirrors
+
+sudo pacman -S --needed --noconfirm base-devel openssl paru snap-pac \
                                     noto-fonts noto-fonts-cjk noto-fonts-emoji \
                                     exfatprogs ntfs-3g dosfstools
 
@@ -31,10 +34,19 @@ if [ "$(findmnt -no FSTYPE /)" = btrfs ] && [ ! -e /.snapshots ] && [ ! -e /etc/
 fi
 
 # boot splash theme
-sudo pacman -S --needed --noconfirm plymouth
+sudo pacman -S --needed --noconfirm plymouth plymouth-kcm cantarell-fonts
 curl -f https://raw.githubusercontent.com/lomraig/dotfiles/main/arch-mac-style-plymouth-theme.zip -o theme.zip
 sudo bsdtar -xf theme.zip --no-same-owner -C /usr/share/plymouth/themes
 
 # add the plymouth hook after udev/systemd, if it is missing
 sudo sed -i '/^HOOKS=/{/plymouth/!s/\b\(udev\|systemd\)\b/& plymouth/}' /etc/mkinitcpio.conf
+# remove the built-in Arch image from the UKIs
+sudo sed -i 's/^default_options=/#&/' /etc/mkinitcpio.d/linux*.preset
+# turn on the splash in the kernel parameters, if it is missing
+sudo sed -i '/splash/!s/$/ quiet splash/' /etc/kernel/cmdline
 sudo plymouth-set-default-theme -R arch-mac-style  # also rebuilds the initramfs
+
+# boot the CachyOS kernel by default and keep the screen resolution
+sudo bootctl set-default arch-linux-cachyos.efi
+sudo sed -i '/console-mode/d' /boot/loader/loader.conf
+sudo sed -i '$a console-mode keep' /boot/loader/loader.conf
