@@ -27,9 +27,7 @@
     },
     "firmware_optdeps": [],
     "hostname": "pc",
-    "kernels": [
-        "linux-cachyos"
-    ],
+    "kernels": ["linux-cachyos"],
     "locale_config": {
         "console_font": "default8x16",
         "kb_layout": "pl",
@@ -174,9 +172,7 @@
                 "https://mirror.hostiko.network/archlinux/$repo/os/$arch"
             ]
         },
-        "optional_repositories": [
-            "multilib"
-        ]
+        "optional_repositories": ["multilib"]
     },
     "network_config": {
         "type": "nm"
@@ -256,10 +252,7 @@
         }
     },
     "script": null,
-    "services": [
-        "lactd",
-        "power-profiles-daemon"
-    ],
+    "services": ["lactd", "power-profiles-daemon"],
     "swap": {
         "algorithm": "zstd",
         "enabled": true
@@ -267,6 +260,30 @@
     "timezone": "Europe/Warsaw",
     "version": "4.5",
     "custom_commands": [
-        "pacman-key --populate archlinux cachyos\nuser=$(id -nu 1000) || exit 0\ncurl -f https://raw.githubusercontent.com/lomraig/dotfiles/main/arch_setup.sh -o /var/tmp/arch_setup.sh\n# no password questions during the setup, removed when it ends\necho \"$user ALL=(ALL) NOPASSWD: ALL\" > /etc/sudoers.d/99_arch_setup\nchmod 440 /etc/sudoers.d/99_arch_setup\n{ su - \"$user\" -c 'bash /var/tmp/arch_setup.sh' && echo \"SETUP OK\" || echo \"SETUP FAILED\"; } > /var/log/arch_setup.log 2>&1\nrm -f /etc/sudoers.d/99_arch_setup\n"
+        "exec &>> /var/log/arch_setup.log; pacman-key --populate archlinux cachyos || echo FAILED: keys",
+        "exec &>> /var/log/arch_setup.log; cachyos-rate-mirrors || echo FAILED: mirrors",
+        "exec &>> /var/log/arch_setup.log; curl -f https://raw.githubusercontent.com/lomraig/dotfiles/main/arch-mac-style-plymouth-theme.zip -o /var/tmp/theme.zip && bsdtar -xf /var/tmp/theme.zip --no-same-owner -C /usr/share/plymouth/themes || echo FAILED: theme",
+        "exec &>> /var/log/arch_setup.log; sed -i '/^HOOKS=/{/plymouth/!s/\\b\\(udev\\|systemd\\)\\b/& plymouth/}' /etc/mkinitcpio.conf || echo FAILED: plymouth hook",
+        "exec &>> /var/log/arch_setup.log; sed -i '/^MODULES=/{/evdev/!s/(/(evdev /}' /etc/mkinitcpio.conf || echo FAILED: evdev module",
+        "exec &>> /var/log/arch_setup.log; sed -i 's/^default_options=/#&/' /etc/mkinitcpio.d/linux*.preset || echo FAILED: remove arch logo",
+        "exec &>> /var/log/arch_setup.log; sed -i 's/$/ quiet splash systemd.show_status=true amdgpu.ppfeaturemask=0xffffffff/' /etc/kernel/cmdline || echo FAILED: kernel parameters",
+        "exec &>> /var/log/arch_setup.log; plymouth-set-default-theme -R arch-mac-style || echo FAILED: rebuild boot image",
+        "exec &>> /var/log/arch_setup.log; sed -i -e '/console-mode/d' -e '1i console-mode keep' /boot/loader/loader.conf || echo FAILED: boot menu",
+        "exec &>> /var/log/arch_setup.log; printf '[zram0]\\nzram-size = ram\\ncompression-algorithm = zstd\\n' > /etc/systemd/zram-generator.conf || echo FAILED: zram",
+        "exec &>> /var/log/arch_setup.log; printf '%s UTF-8\\n' en_US.UTF-8 pl_PL.UTF-8 en_SE.UTF-8 >> /etc/locale.gen; locale-gen || echo FAILED: languages",
+        "exec &>> /var/log/arch_setup.log; echo 'KERNEL==\"hidraw*\", ATTRS{idVendor}==\"36b0\", TAG+=\"uaccess\"' > /etc/udev/rules.d/70-womier.rules || echo FAILED: keyboard rule",
+        "exec &>> /var/log/arch_setup.log; ufw allow 22000 && ufw allow 21027/udp && ufw allow 53317 && ufw allow ssh || echo FAILED: firewall",
+        "exec &>> /var/log/arch_setup.log; flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo && flatpak install -y --noninteractive flathub it.mijorus.gearlever || echo FAILED: flatpak",
+        "exec &>> /var/log/arch_setup.log; su - $(id -nu 1000) -c 'chezmoi init --force --keep-going --apply https://github.com/lomraig/dotfiles.git' || echo FAILED: dotfiles",
+        "exec &>> /var/log/arch_setup.log; su - $(id -nu 1000) -c 'nvim --headless --cmd \"set eventignore=PackChanged\" --cmd \"lua vim.fn.confirm = function() return 1 end\" +qa' || echo FAILED: nvim plugins",
+        "exec &>> /var/log/arch_setup.log; su - $(id -nu 1000) -c 'make -C ~/.local/share/nvim/site/pack/core/opt/telescope-fzf-native.nvim' || echo FAILED: telescope fzf",
+        "exec &>> /var/log/arch_setup.log; su - $(id -nu 1000) -c 'nvim --headless +\"lua require([[nvim-treesitter]]).install([[all]]):wait()\" +qa' || echo FAILED: nvim parsers",
+        "exec &>> /var/log/arch_setup.log; su - $(id -nu 1000) -c 'uv tool install ruff@latest' || echo FAILED: ruff",
+        "exec &>> /var/log/arch_setup.log; su - $(id -nu 1000) -c 'rustup default stable && TMPDIR=/var/tmp cargo install --locked topgrade' || echo FAILED: topgrade",
+        "exec &>> /var/log/arch_setup.log; echo \"$(id -nu 1000) ALL=(ALL) NOPASSWD: ALL\" > /etc/sudoers.d/99_arch_setup && chmod 440 /etc/sudoers.d/99_arch_setup || echo FAILED: sudo rule",
+        "exec &>> /var/log/arch_setup.log; su - $(id -nu 1000) -c 'paru -S --needed --noconfirm visual-studio-code-bin tidal-hifi' || echo FAILED: vscode and tidal",
+        "exec &>> /var/log/arch_setup.log; su - $(id -nu 1000) -c 'paru -S --needed --noconfirm apple-fonts' || echo FAILED: apple fonts",
+        "rm -f /etc/sudoers.d/99_arch_setup",
+        "exec &>> /var/log/arch_setup.log; chsh -s /usr/bin/fish $(id -nu 1000) || echo FAILED: fish shell"
     ]
 }

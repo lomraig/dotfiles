@@ -3,13 +3,8 @@ FEDORA_SETUP.md
 fedora-mac-style-plymouth-theme.zip
 arch-mac-style-plymouth-theme.zip
 
-arch_setup.sh
-arch_install.sh
-arch_config.json
-
+arch/
 Windows/
-
-
 
 
 
@@ -28,11 +23,6 @@ Windows/
 
 {{ end }}
 {{ end }}
-
-
-
-
-
 
 
 
