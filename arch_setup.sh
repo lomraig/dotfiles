@@ -50,3 +50,17 @@ sudo plymouth-set-default-theme -R arch-mac-style  # also rebuilds the initramfs
 sudo bootctl set-default arch-linux-cachyos.efi
 sudo sed -i '/console-mode/d' /boot/loader/loader.conf
 sudo sed -i '$a console-mode keep' /boot/loader/loader.conf
+
+# compressed swap in RAM and power profiles
+sudo pacman -S --needed --noconfirm zram-generator power-profiles-daemon python-gobject
+printf '[zram0]\nzram-size = ram\ncompression-algorithm = zstd\n' | sudo tee /etc/systemd/zram-generator.conf
+sudo systemctl enable --now power-profiles-daemon
+
+# languages
+printf '%s UTF-8\n' en_US.UTF-8 pl_PL.UTF-8 en_SE.UTF-8 | sudo tee -a /etc/locale.gen
+sudo locale-gen || echo "WARNING: a locale failed, probably en_SE"
+
+# apps
+sudo pacman -S --needed --noconfirm flatpak steam vulkan-radeon lib32-vulkan-radeon proton-cachyos-slr
+sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+paru -S --needed --noconfirm visual-studio-code-bin
