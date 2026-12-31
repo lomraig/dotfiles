@@ -21,4 +21,4 @@ if ! grep -q '^\[cachyos\]' /etc/pacman.conf; then
 fi
 
 curl -f https://raw.githubusercontent.com/lomraig/dotfiles/main/arch_config.json -o arch_config.json
-archinstall --config arch_config.json
+archinstall --config arch_config.json < /dev/tty
