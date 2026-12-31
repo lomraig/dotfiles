@@ -70,7 +70,7 @@ sudo locale-gen || echo "WARNING: a locale failed, probably en_SE"
 
 # apps
 sudo pacman -S --needed --noconfirm \
-    fish ghostty starship zoxide ripgrep fd fzf bat eza neovim lazygit chezmoi \
+    fish ghostty starship zoxide ripgrep fd fzf bat eza neovim tree-sitter-cli lazygit chezmoi \
     git typst rustup uv helium-browser-bin \
     steam vulkan-radeon lib32-vulkan-radeon proton-cachyos-slr faugus-launcher prismlauncher \
     discord loupe mpv qbittorrent syncthing syncthingtray-plasma localsend gpu-screen-recorder-ui mission-center \
@@ -83,6 +83,11 @@ uv tool install ruff@latest
 # fish as default shell and dotfiles
 sudo chsh -s /usr/bin/fish "$USER"
 chezmoi init --force --keep-going --apply https://github.com/lomraig/dotfiles.git
+
+# neovim plugins: install without asking, build telescope-fzf, then install all treesitter parsers
+nvim --headless --cmd 'set eventignore=PackChanged' --cmd 'lua vim.fn.confirm = function() return 1 end' +qa
+make -C ~/.local/share/nvim/site/pack/core/opt/telescope-fzf-native.nvim
+nvim --headless +"lua require('nvim-treesitter').install('all'):wait()" +qa
 
 # apps without a native package
 sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
