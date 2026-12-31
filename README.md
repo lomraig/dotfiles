@@ -43,5 +43,5 @@ bat cache --build
 ## Arch Setup
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/lomraig/dotfiles/refs/heads/main/arch_setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/lomraig/dotfiles/main/arch_install.sh | bash
 ```

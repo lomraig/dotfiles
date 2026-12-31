@@ -1,8 +1,11 @@
 README.md
 FEDORA_SETUP.md
-arch_setup.sh
 fedora-mac-style-plymouth-theme.zip
 arch-mac-style-plymouth-theme.zip
+
+arch_setup.sh
+arch_install.sh
+arch_config.json
 
 Windows/
 
