@@ -1,8 +1,14 @@
 README.md
 FEDORA_SETUP.md
+arch_setup.sh
 fedora-mac-style-plymouth-theme.zip
+arch-mac-style-plymouth-theme.zip
 
 Windows/
+
+
+
+
 
 {{- if ne .chezmoi.os "darwin" }}
 
@@ -19,6 +25,12 @@ Windows/
 
 {{ end }}
 {{ end }}
+
+
+
+
+
+
 
 
 {{ if eq .chezmoi.os "windows" }}
