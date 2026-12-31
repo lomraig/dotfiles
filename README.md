@@ -38,3 +38,10 @@ chezmoi init --force --keep-going --apply https://github.com/lomraig/dotfiles.gi
 
 bat cache --build
 ```
+
+
+## Arch Setup
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/lomraig/dotfiles/refs/heads/main/arch_setup.sh | bash
+```
