@@ -101,7 +101,7 @@ sudo dnf install -y --setopt=install_weak_deps=False \
                     code steam discord loupe mpv qbittorrent syncthingplasmoid-qt6 syncthing \
                     ffmpeg-libs libva libva-utils mkvtoolnix lact faugus-launcher \
                     localsend protonplus mission-center prismlauncher tidal-hifi telegram-desktop \
-                    openrgb-udev-rules
+                    openrgb-udev-rules kernel-modules-(uname -r) kernel-modules-extra-(uname -r) \
 ```
 
 #### Optiscaler Client
