@@ -70,6 +70,13 @@ sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/t
 flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 ```
 
+#### Repositories Priorities
+
+```sh
+sudo dnf config-manager setopt 'terra*.priority=100'
+sudo dnf distro-sync
+```
+
 ### Removing bloat
 
 ```sh
