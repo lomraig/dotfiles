@@ -6,6 +6,7 @@ cleanup = true
 
 [commands]
 "chezmoi" = "chezmoi update --force"
+
 {{- if eq .chezmoi.os "linux" }}
 "OptiScaler Client" = '''curl -s https://api.github.com/repos/Optiscaler-Client/Optiscaler-Client/releases/latest | grep -m1 -o 'https://[^"]*x86_64\.AppImage' | xargs curl -fL --create-dirs -o ~/Applications/AppImages/OptiscalerClient.AppImage && chmod +x ~/Applications/AppImages/OptiscalerClient.AppImage'''
 {{- end }}

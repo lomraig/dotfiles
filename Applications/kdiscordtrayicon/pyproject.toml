@@ -1,0 +1,17 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kdiscordtrayicon"
+version = "1.0.0"
+description = "Updates the Discord tray icon to match the current Plasma color scheme."
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["dbus-fast", "pillow"]
+
+[project.scripts]
+kdiscordtrayicon = "kdiscordtrayicon.app:cli"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kdiscordtrayicon"]

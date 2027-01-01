@@ -1,8 +1,8 @@
 README.md
-FEDORA_SETUP.md
 fedora-mac-style-plymouth-theme.zip
+tail-tray-icon.svg
 
-arch/
+fonts/
 Windows/
 
 
@@ -12,5 +12,13 @@ Windows/
 .hushlogin
 .config/linearmouse
 .config/tinycast
+
+{{- end }}
+
+
+{{- if ne .chezmoi.os "linux" }}
+
+Applications
+.local
 
 {{- end }}
