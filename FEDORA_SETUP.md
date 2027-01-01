@@ -17,18 +17,13 @@ sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc &&
 echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\nenabled=1\nautorefresh=1\ntype=rpm-md\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" | sudo tee /etc/yum.repos.d/vscode.repo > /dev/null
 
 # syncthing plasmoid
-sudo dnf config-manager addrepo --from-repofile=https://download.opensuse.org/repositories/home:mkittler/Fedora_45/home:mkittler.repo
+sudo dnf config-manager addrepo --id=syncthing-tray \
+    --set=name='Syncthing Tray' \
+    --set=baseurl='https://download.opensuse.org/repositories/home:/mkittler/Fedora_$releasever/' \
+    --set=gpgcheck=1 \
+    --set=gpgkey='https://download.opensuse.org/repositories/home:/mkittler/Fedora_$releasever/repodata/repomd.xml.key'
 
-sudo dnf copr enable -y scottames/ghostty
-sudo dnf copr enable -y atim/starship
-sudo dnf copr enable -y imput/helium
-sudo dnf copr enable -y claaj/typst
-sudo dnf copr enable -y dejan/lazygit
-sudo dnf copr enable -y lilay/topgrade
-sudo dnf copr enable -y ilyaz/LACT
-sudo dnf copr enable -y faugus/faugus-launcher
-
-sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+sudo dnf install --nogpgcheck --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
 ```
 
 ### Removing bloat
@@ -45,17 +40,16 @@ sudo dnf install -y fish ghostty starship zoxide stow ripgrep fd fzf bat eza neo
                     make git gcc typst rust cargo uv \
                     helium-bin google-noto-emoji-fonts gdouros-symbola-fonts \
                     code steam discord loupe mpv qbittorrent syncthingplasmoid-qt6 syncthing \
-                    ffmpeg-libs libva libva-utils mkvtoolnix lact faugus-launcher
+                    ffmpeg-libs libva libva-utils mkvtoolnix lact faugus-launcher \
+                    localsend protonplus gpu-screen-recorder-ui mission-center prismlauncher tidal-hifi
 ```
 
 ```sh
-flatpak install -y it.mijorus.gearlever org.localsend.localsend_app com.vysp3r.ProtonPlus com.dec05eba.gpu_screen_recorder io.missioncenter.MissionCenter org.prismlauncher.PrismLauncher com.mastermindzh.tidal-hifi
+set app_file ~/Applications/AppImages/OptiscalerClient.AppImage
+set download_url (curl -s https://api.github.com/repos/Optiscaler-Client/Optiscaler-Client/releases/latest | string match -r 'https://[^"]+x86_64\.AppImage(?=")')
+curl -fL --create-dirs -o $app_file $download_url && chmod +x $app_file
 
-flatpak override org.localsend.localsend_app --filesystem=home --user
-```
-
-```sh
-uv tool install ruff@latest
+~/Applications/AppImages/OptiscalerClient.AppImage
 ```
 
 ### Installing dotfiles
@@ -64,8 +58,6 @@ uv tool install ruff@latest
 sudo chsh -s $(which fish) $USER
 
 chezmoi init --force --keep-going --apply https://github.com/lomraig/dotfiles.git
-
-bat cache --build
 ```
 
 ### LACT

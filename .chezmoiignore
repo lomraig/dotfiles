@@ -1,7 +1,6 @@
 README.md
 FEDORA_SETUP.md
 fedora-mac-style-plymouth-theme.zip
-arch-mac-style-plymouth-theme.zip
 
 arch/
 Windows/
@@ -15,30 +14,3 @@ Windows/
 .config/tinycast
 
 {{- end }}
-
-{{ if eq .chezmoi.os "linux" }}
-{{ if .chezmoi.kernel.osrelease | lower | contains "microsoft" }}
-
-.config/ghostty
-
-{{ end }}
-{{ end }}
-
-
-
-{{ if eq .chezmoi.os "windows" }}
-
-.config/**
-!.config
-!.config/starship.toml
-!.config/opencode
-!.config/opencode/**
-
-{{ end }}
-
-{{ if ne .chezmoi.os "windows" }}
-
-AppData
-Documents
-
-{{ end }}
