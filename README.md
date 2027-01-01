@@ -97,10 +97,10 @@ sudo dnf swap -y 'ffmpeg-free' 'ffmpeg' --allowerasing
 sudo dnf install -y --setopt=install_weak_deps=False \
                     fish ghostty starship zoxide ripgrep fd fzf bat eza neovim \
                     lazygit topgrade chezmoi make git gcc typst rust cargo uv \
-                    helium-bin google-noto-emoji-fonts gdouros-symbola-fonts \
+                    helium-browser-bin google-noto-emoji-fonts gdouros-symbola-fonts \
                     code steam discord loupe mpv qbittorrent syncthingplasmoid-qt6 syncthing \
                     ffmpeg-libs libva libva-utils mkvtoolnix lact faugus-launcher \
-                    localsend protonplus gpu-screen-recorder-ui mission-center prismlauncher tidal-hifi
+                    localsend protonplus mission-center prismlauncher tidal-hifi
 ```
 
 #### Optiscaler Client
@@ -224,7 +224,7 @@ sudo udevadm control --reload-rules
 sudo udevadm trigger
 ```
 
-### Pretty boot screen
+### Pretty Boot Screen
 
 ```sh
 sudo dnf install plymouth-plugin-two-step plymouth-scripts
