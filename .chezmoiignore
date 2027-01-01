@@ -25,9 +25,9 @@ Applications
 .config/grenangen
 .config/systemd
 
-.conifg/autostart
+.config/autostart
 .config/kdedefaults
-.config/menus/applications-kmenuedit.menu
+.config/menus
 .config/dolphinrc
 .config/kcminputrc
 .config/kdeglobals
