@@ -1,0 +1,69 @@
+<!DOCTYPE Menu PUBLIC '-//freedesktop//DTD Menu 1.0//EN' 'http://www.freedesktop.org/standards/menu-spec/menu-1.0.dtd'>
+<Menu>
+ <Menu>
+  <Name>System</Name>
+  <Layout>
+   <Merge type="menus"/>
+   <Menuname>More</Menuname>
+   <Menuname>ScreenSavers</Menuname>
+   <Menuname>Terminal</Menuname>
+   <Merge type="files"/>
+   <Filename>org.kde.discover.desktop</Filename>
+   <Filename>org.kde.dolphin.desktop</Filename>
+   <Filename>org.kde.kaccounts-fedora-settings.desktop</Filename>
+   <Filename>firewall-config.desktop</Filename>
+   <Filename>org.kde.kinfocenter.desktop</Filename>
+   <Filename>org.kde.partitionmanager.desktop</Filename>
+   <Filename>org.kde.konsole.desktop</Filename>
+   <Filename>org.kde.kmenuedit.desktop</Filename>
+   <Filename>org.kde.plasma-systemmonitor.desktop</Filename>
+   <Filename>systemsettings.desktop</Filename>
+  </Layout>
+  <Exclude>
+   <Filename>org.kde.drkonqi.coredump.gui.desktop</Filename>
+  </Exclude>
+ </Menu>
+ <Menu>
+  <Name>.hidden</Name>
+  <Include>
+   <Filename>org.kde.drkonqi.coredump.gui.desktop</Filename>
+   <Filename>org.kde.plasma.emojier.desktop</Filename>
+   <Filename>org.neovim.nvim.desktop</Filename>
+  </Include>
+ </Menu>
+ <Menu>
+  <Name>Utilities</Name>
+  <Exclude>
+   <Filename>org.kde.plasma.emojier.desktop</Filename>
+   <Filename>org.neovim.nvim.desktop</Filename>
+  </Exclude>
+  <Layout>
+   <Merge type="menus"/>
+   <Menuname>More</Menuname>
+   <Menuname>XUtilities</Menuname>
+   <Merge type="files"/>
+   <Filename>localsend.desktop</Filename>
+   <Filename>optiscaler-client.desktop</Filename>
+   <Filename>com.microsoft.VSCode.desktop</Filename>
+   <Filename>winetricks.desktop</Filename>
+   <Filename>org.kde.ark.desktop</Filename>
+   <Filename>org.kde.filelight.desktop</Filename>
+   <Filename>org.kde.kfind.desktop</Filename>
+   <Filename>org.kde.kwrite.desktop</Filename>
+   <Filename>org.kde.spectacle.desktop</Filename>
+  </Layout>
+ </Menu>
+ <Menu>
+  <Name>Development</Name>
+  <Layout>
+   <Merge type="menus"/>
+   <Menuname>Translation</Menuname>
+   <Menuname>Web Development</Menuname>
+   <Merge type="files"/>
+   <Filename>com.microsoft.VSCode.desktop</Filename>
+  </Layout>
+  <Exclude>
+   <Filename>org.neovim.nvim.desktop</Filename>
+  </Exclude>
+ </Menu>
+</Menu>

@@ -1,0 +1,30 @@
+[588f06f0-a508-4718-a4ab-45312ecce331]
+Description=Settings for chrome-kjbdgfilnfhdoflbpgamdcdgpehopbep-Profile_2
+decorationpolicy=shadow
+decorationpolicyrule=2
+wmclass=chrome-kjbdgfilnfhdoflbpgamdcdgpehopbep-Profile_2
+wmclassmatch=1
+
+[65c43cb3-eb0d-4d40-a8df-ceb29a1a30cf]
+Description=Settings for helium
+decocolor=BreezeDark
+decocolorrule=2
+wmclass=mpv
+wmclassmatch=1
+
+[7a7a35aa-dfb8-4cfb-9338-6b8c8a9f3164]
+Description=Settings for helium
+decorationpolicy=shadow
+decorationpolicyrule=2
+wmclass=helium
+wmclassmatch=1
+
+[General]
+Order=65c43cb3-eb0d-4d40-a8df-ceb29a1a30cf,da873ee3-d923-404f-a6fd-60a1abac51a5,7a7a35aa-dfb8-4cfb-9338-6b8c8a9f3164,588f06f0-a508-4718-a4ab-45312ecce331
+
+[da873ee3-d923-404f-a6fd-60a1abac51a5]
+Description=Settings for tidal-hifi
+decocolor=BreezeDark
+decocolorrule=2
+wmclass=tidal-hifi
+wmclassmatch=1

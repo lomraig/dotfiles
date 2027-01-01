@@ -7,18 +7,53 @@ Windows/
 
 
 
-{{- if ne .chezmoi.os "darwin" }}
+{{ if ne .chezmoi.os "darwin" }}
 
 .hushlogin
 .config/linearmouse
 .config/tinycast
 
-{{- end }}
+{{ end }}
 
 
-{{- if ne .chezmoi.os "linux" }}
+{{ if ne .chezmoi.os "linux" }}
 
 Applications
 .local
+.var
 
-{{- end }}
+.config/grenangen
+.config/systemd
+
+.conifg/autostart
+.config/kdedefaults
+.config/menus/applications-kmenuedit.menu
+.config/dolphinrc
+.config/kcminputrc
+.config/kdeglobals
+.config/klaunchrc
+.config/kmenueditrc
+.config/krunnerrc
+.config/kservicemenurc
+.config/kwinrulesrc
+.config/kxkbrc
+.config/plasma-localerc
+.config/plasmanotifyrc
+.config/plasmashellrc
+.config/powerdevilrc
+.config/spectaclerc
+.config/syncthingtray.ini
+.config/systemsettingsrc
+.config/user-dirs.dirs
+.config/user-dirs.locale
+
+.config/bbport-launcher
+.config/Lantern\ Engine/settings.json
+.config/qBittorrent
+.config/faugus-launcher
+.config/OptiscalerClient
+.config/tidal-hifi
+
+{{ end }}
+
+.var/app/org.openrgb.OpenRGB/config/OpenRGB/logs

@@ -80,7 +80,7 @@ sudo dnf distro-sync
 ### Removing bloat
 
 ```sh
-sudo dnf rm -y akregator kontact digikam dragon elisa-player mediawriter firefox* gnome-abrtgcdmaster gwenview plasma-welcome khelpcenter kjournald kaddressbook kamoso kcalc kcharselect kdeconnectd kleopatra kmahjongg kmail kmines kpat kmouth kolourpaint korganizer krdc krfb krusader ktnef ktorrent kwalletmanager5 libreoffice* neochat qrca showfoto skanpage sieveeditor kdebugsettings gnome-abrt cdrdao kaccounts-fedora
+sudo dnf rm -y akregator kontact digikam dragon elisa-player mediawriter firefox* gnome-abrtgcdmaster gwenview plasma-welcome khelpcenter kjournald kaddressbook kamoso kcalc kcharselect kdeconnectd kleopatra kmahjongg kmail kmines kpat kmouth kolourpaint korganizer krdc krfb krusader ktnef ktorrent kwalletmanager5 libreoffice* neochat qrca showfoto skanpage sieveeditor kdebugsettings gnome-abrt cdrdao kaccounts-fedora plasma-systemmonitor firewall-config kfind
 ```
 
 ### Installing Packages
@@ -100,7 +100,8 @@ sudo dnf install -y --setopt=install_weak_deps=False \
                     helium-browser-bin google-noto-emoji-fonts gdouros-symbola-fonts \
                     code steam discord loupe mpv qbittorrent syncthingplasmoid-qt6 syncthing \
                     ffmpeg-libs libva libva-utils mkvtoolnix lact faugus-launcher \
-                    localsend protonplus mission-center prismlauncher tidal-hifi
+                    localsend protonplus mission-center prismlauncher tidal-hifi telegram-desktop \
+                    openrgb-udev-rules
 ```
 
 #### Optiscaler Client
@@ -116,7 +117,7 @@ curl -fL --create-dirs -o $app_file $download_url && chmod +x $app_file
 #### Flatpaks
 
 ```sh
-flatpak install flathub com.dec05eba.gpu_screen_recorder org.gnome.World.PikaBackup
+flatpak install flathub com.dec05eba.gpu_screen_recorder org.gnome.World.PikaBackup net.ankiweb.Anki md.obsidian.Obsidian org.openrgb.OpenRGB
 ```
 
 ### Installing dotfiles

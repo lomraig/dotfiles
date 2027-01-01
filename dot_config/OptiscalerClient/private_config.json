@@ -1,0 +1,140 @@
+{
+  "ConfigSchemaVersion": 2,
+  "App": {
+    "RepoOwner": "Optiscaler-Client",
+    "RepoName": "Optiscaler-Client"
+  },
+  "OptiScaler": {
+    "RepoOwner": "optiscaler",
+    "RepoName": "OptiScaler"
+  },
+  "OptiScalerBetas": {
+    "RepoOwner": "Optiscaler-Client",
+    "RepoName": "OptiScaler-Betas"
+  },
+  "OptiScalerNightly": {
+    "RepoOwner": "optiscaler",
+    "RepoName": "OptiScaler-nightly"
+  },
+  "Streamline": {
+    "RepoOwner": "NVIDIA-RTX",
+    "RepoName": "Streamline"
+  },
+  "OptiScalerExtras": {
+    "RepoOwner": "Optiscaler-Client",
+    "RepoName": "OptiScaler-Extras"
+  },
+  "OptiScalerExtrasFp8": {
+    "RepoOwner": "Optiscaler-Client",
+    "RepoName": "Optiscaler-Extras-FP8"
+  },
+  "Fakenvapi": {
+    "RepoOwner": "optiscaler",
+    "RepoName": "fakenvapi"
+  },
+  "HelixSR": {
+    "RepoOwner": "lonewolf0622",
+    "RepoName": "HelixSR"
+  },
+  "NukemFG": {
+    "RepoOwner": "Nukem9",
+    "RepoName": "dlssg-to-fsr3"
+  },
+  "OptiPatcher": {
+    "RepoOwner": "optiscaler",
+    "RepoName": "OptiPatcher"
+  },
+  "XeFGUnlock": {
+    "RepoOwner": "Optiscaler-Client",
+    "RepoName": "Optiscaler-MFG-Extras"
+  },
+  "DlssEnablerMirror": {
+    "RepoOwner": "Optiscaler-Client",
+    "RepoName": "OptiScaler-DlssEnabler"
+  },
+  "Language": "en",
+  "Debug": false,
+  "DefaultProfileName": "OptiScaler Standard (Copy)",
+  "AnimationsEnabled": true,
+  "PreferGridView": true,
+  "RenderingModePreference": "hardware",
+  "ForcedSoftwareRenderingActive": false,
+  "NotifiedAboutSoftwareRendering": false,
+  "UncleanShutdownStreak": 0,
+  "RunInProgress": false,
+  "RenderFpsLimit": 60,
+  "ShowExperimentalFeatures": false,
+  "HideGamesWithoutUpscaler": false,
+  "ShowOnlyInstalled": false,
+  "ShowOnlyFavorites": false,
+  "HasShownInitialScanPrompt": false,
+  "HasCompletedInitialScan": true,
+  "ScanDriveRoots": [
+    "/",
+    "/home",
+    "/run/media/timkliuiev/HDD"
+  ],
+  "WindowWidth": 1373,
+  "WindowHeight": 833,
+  "WindowMaximized": false,
+  "WindowLeft": 0,
+  "WindowTop": 0,
+  "AutoLatestOptiScalerDefault": true,
+  "DefaultOptiScalerChannel": "stable",
+  "DefaultDlssNrOnAmdMode": "none",
+  "Fsr4SwapAskEveryTime": true,
+  "Fsr4SwapDefaultFileKeys": [],
+  "CustomOptiScalerVersions": [],
+  "CustomExtrasVersions": [],
+  "CustomExtrasVariants": {},
+  "ScanSources": {
+    "ScanSteam": true,
+    "ScanHeroic": true,
+    "ScanEpic": true,
+    "ScanGOG": true,
+    "ScanXbox": true,
+    "ScanEA": true,
+    "ScanUbisoft": true,
+    "ScanLutris": true,
+    "ScanItch": true,
+    "CustomFolders": [
+      "/home/timkliuiev/Games/Games/"
+    ],
+    "UpscalerFilter": 0
+  },
+  "ScanExclusions": [
+    {
+      "Name": "Wallpaper Engine",
+      "PathSegment": "wallpaper_engine"
+    },
+    {
+      "Name": "Steamworks Common Redistributables",
+      "PathSegment": "Steamworks Shared"
+    },
+    {
+      "Name": "Steam Linux Runtime",
+      "PathSegment": "SteamLinuxRuntime"
+    },
+    {
+      "Name": "Proton",
+      "PathSegment": "",
+      "PathRegex": "[/\\\\]Proton[ \\-]"
+    },
+    {
+      "Name": "SteamVR",
+      "PathSegment": "SteamVR"
+    }
+  ],
+  "Network": {
+    "UseSystemProxy": true,
+    "ProxyType": "HTTPS",
+    "ProxyRequiresAuth": false
+  },
+  "LastMigratedAppVersion": "1.2.1.0",
+  "LastSeenAppVersion": "1.2.1.0",
+  "HasSeenQuickTour": true,
+  "LastApiCheckTime": "2027-01-01T18:03:47.5383066+01:00",
+  "LastCompatListCheckTime": "2027-01-01T17:03:39.4966082Z",
+  "LastRenodxModsCheckTime": "2027-01-01T17:03:39.5241908Z",
+  "UpdateNotificationDismissed": true
+}

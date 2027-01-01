@@ -1,0 +1,10 @@
+[Applications][com.vysp3r.ProtonPlus]
+Seen=true
+
+[Applications][org.kde.spectacle]
+ShowBadges=false
+ShowInHistory=false
+ShowPopups=false
+
+[Applications][org.telegram.desktop]
+Seen=true
